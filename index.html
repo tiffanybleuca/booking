@@ -330,8 +330,8 @@ const SALON = {
   openHour: 10, closeHour: 19,                 // Mon–Sun 10 am – 7 pm (a service must end by closing)
   closedDays: [],                              // open 7 days (0 = Sunday … 6 = Saturday)
   maxDaysAhead: 90,
-  bookingEnabled: false,                       // TODO: true when online booking should start
-  firstBookingDate: '',                        // TODO: e.g. '2027-01-15' (opening day); '' = no limit
+  bookingEnabled: true,                        // switched on 2026-12-13 (salon open)
+  firstBookingDate: '',                        // '' = book from today
   /* Google Apps Script web app URL (ends in /exec). Empty = the forms open the customer's
      email app with the request filled in instead. */
   scriptUrl: 'https://script.google.com/macros/s/AKfycbz_8n3ls9nJmJiQ4yw8NJ-CtS_buswwbSpW6Jma9NNpkKeBknz0POHnD7ZWrrbtabCQ/exec'
