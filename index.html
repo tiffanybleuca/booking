@@ -268,14 +268,14 @@ footer .fn { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color:
         <div id="giftForm">
           <div class="sub" style="border:0;padding-top:0;margin-top:0">Amount</div>
           <div class="amts" id="gcAmounts">
-            <button class="amt" data-amt="25">$25</button>
+            <button class="amt" data-amt="35">$35</button>
             <button class="amt selected" data-amt="50">$50</button>
             <button class="amt" data-amt="75">$75</button>
             <button class="amt" data-amt="100">$100</button>
             <button class="amt" data-amt="150">$150</button>
             <button class="amt" data-amt="other">Other</button>
           </div>
-          <input id="gcCustom" type="number" min="20" max="500" step="1" placeholder="Amount ($20 – $500)">
+          <input id="gcCustom" type="number" min="35" max="500" step="1" placeholder="Amount ($35 – $500)">
 
           <div class="sub">From (you)</div>
           <label for="gcBuyerName">Your name *</label><input id="gcBuyerName" autocomplete="name">
@@ -336,7 +336,7 @@ const SALON = {
      email app with the request filled in instead. */
   scriptUrl: 'https://script.google.com/macros/s/AKfycbz_8n3ls9nJmJiQ4yw8NJ-CtS_buswwbSpW6Jma9NNpkKeBknz0POHnD7ZWrrbtabCQ/exec'
 };
-const GIFT_MIN = 20, GIFT_MAX = 500;           // same as giftMin / giftMax in Code.gs
+const GIFT_MIN = 35, GIFT_MAX = 500;           // same as giftMin / giftMax in Code.gs
 
 /* Services that can be booked online: [category, name, price, minutes].
    Prices from tiffanybleu.ca/menu (Dec 2026). Every service books 30 minutes, same as Ray (owner, 2026-12-12).
