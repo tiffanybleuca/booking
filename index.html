@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book & Gift Cards | Tiffany Bleu Beauty Lounge</title>
+<meta name="description" content="Book an appointment or buy a gift card for Tiffany Bleu Beauty Lounge, Colwood, BC.">
+<link rel="icon" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal: #085B71; --teal-light: #28CACA; --gold: #D4AF37;
+  --gold-gradient: linear-gradient(90deg, #C99A1E, #E6C35C);
+  --text: #4F4F4F; --muted: #737373; --white: #fff;
+  --pale: #F3FBFB; --line: #D5E8EC; --line-strong: #B5D3DA;
+  --radius: 8px; --pill: 999px;
+  --shadow: 0 18px 44px rgba(8, 91, 113, .09);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Montserrat', Arial, sans-serif; color: var(--text); background: var(--white); line-height: 1.65; }
+a { color: var(--teal); }
+h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif; color: var(--teal); font-weight: 600; line-height: 1.15; }
+
+/* header */
+header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.bar { max-width: 1080px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand img { height: 42px; width: auto; }
+.brand span { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--teal); font-weight: 600; line-height: 1.1; }
+.bar nav { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.bar nav a { font-size: .74rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; color: var(--teal); padding: 8px 12px; border-radius: var(--pill); }
+.bar nav a:hover { background: var(--pale); }
+.bar nav a.back { color: var(--muted); }
+
+/* hero */
+.hero { text-align: center; padding: 56px 20px 36px; background: radial-gradient(ellipse at 50% 0%, #E9F8F8 0%, rgba(233,248,248,0) 70%); }
+.hero img { width: min(300px, 70vw); height: auto; }
+.eyebrow { font-size: .72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--teal-light); font-weight: 600; filter: brightness(.8); }
+.hero h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); margin: 10px 0 8px; }
+.hero p { max-width: 560px; margin: 0 auto; color: var(--muted); }
+.gold-rule { width: 90px; height: 2px; background: var(--gold-gradient); margin: 18px auto 0; border: 0; }
+.jump { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; cursor: pointer;
+  font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: .82rem; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 14px 26px; border-radius: var(--pill); text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.btn-primary { background: var(--teal); color: #fff; }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(8,91,113,.25); }
+.btn-primary:disabled { opacity: .6; cursor: wait; transform: none; }
+.btn-outline { background: #fff; color: var(--teal); border: 1px solid var(--line-strong); }
+.btn-outline:hover { background: var(--pale); }
+
+/* sections */
+section { padding: 56px 20px; scroll-margin-top: 70px; }
+section.alt { background: var(--pale); }
+.wrap { max-width: 1000px; margin: 0 auto; }
+.head { text-align: center; margin-bottom: 30px; }
+.head h2 { font-size: clamp(2rem, 5vw, 2.7rem); margin-top: 6px; }
+.head p { color: var(--muted); max-width: 600px; margin: 10px auto 0; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: clamp(20px, 4vw, 36px); }
+.step { font-size: .72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); font-weight: 700; margin: 4px 0 12px; display: flex; align-items: center; gap: 10px; }
+.step b { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: var(--teal); color: #fff; align-items: center; justify-content: center; font-size: .72rem; letter-spacing: 0; }
+.step + * { margin-bottom: 26px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+@media (max-width: 780px) { .grid2 { grid-template-columns: 1fr; } }
+
+label { display: block; font-size: .72rem; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; color: var(--teal); margin: 14px 0 6px; }
+input, select, textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius);
+  font-family: 'Montserrat', sans-serif; font-size: .92rem; color: var(--text); background: #fff; outline: none; }
+input:focus, select:focus, textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 4px rgba(212,175,55,.22); }
+textarea { resize: vertical; min-height: 84px; }
+.hp { position: absolute; left: -9999px; }
+.hint { font-size: .8rem; color: var(--muted); margin-top: 6px; }
+
+/* calendar */
+.cal-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.cal-top h3 { font-size: 1.4rem; }
+.cal-top button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line-strong); background: #fff; color: var(--teal); font-size: 1.2rem; cursor: pointer; }
+.cal-week, .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+.cal-week span { font-size: .66rem; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 4px 0; }
+.cal-day { aspect-ratio: 1; border: 0; background: none; border-radius: 50%; font-family: 'Montserrat', sans-serif; font-size: .86rem; font-weight: 500; color: var(--text); cursor: pointer; }
+.cal-day:hover:not(:disabled) { background: var(--pale); color: var(--teal); }
+.cal-day:disabled { color: #C9C9C9; cursor: default; }
+.cal-day.today { box-shadow: inset 0 0 0 1px var(--gold); }
+.cal-day.selected { background: var(--teal); color: #fff; }
+.times { display: flex; flex-wrap: wrap; gap: 8px; }
+.time { padding: 8px 14px; border-radius: var(--pill); border: 1px solid var(--line-strong); background: #fff; color: var(--text); font-family: 'Montserrat', sans-serif; font-size: .8rem; font-weight: 500; cursor: pointer; }
+.time:hover { border-color: var(--teal); color: var(--teal); }
+.time.selected { background: var(--teal); border-color: var(--teal); color: #fff; }
+.time.booked { text-decoration: line-through; color: #BBB; border-color: #EEE; cursor: not-allowed; }
+.msg { font-size: .86rem; color: var(--muted); }
+.summary { display: none; background: var(--pale); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: var(--radius); padding: 12px 16px; margin-top: 18px; font-size: .9rem; }
+.summary.show { display: block; }
+.submit-row { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+.notice { text-align: center; }
+.notice h3 { font-size: 1.8rem; margin-bottom: 8px; }
+.notice p { max-width: 520px; margin: 0 auto 18px; color: var(--muted); }
+
+.success { display: none; text-align: center; }
+.success.show { display: block; }
+.success .tick { width: 64px; height: 64px; border-radius: 50%; background: var(--pale); color: var(--teal); font-size: 1.8rem; display: inline-flex; align-items: center; justify-content: center; border: 2px solid var(--gold); margin-bottom: 12px; }
+.success h3 { font-size: 2rem; margin-bottom: 8px; }
+.success p { max-width: 560px; margin: 0 auto 16px; }
+
+/* gift cards */
+.amts { display: flex; flex-wrap: wrap; gap: 8px; }
+.amt { padding: 10px 18px; border-radius: var(--pill); border: 1px solid var(--line-strong); background: #fff; color: var(--text); font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: .88rem; cursor: pointer; }
+.amt.selected { background: var(--teal); border-color: var(--teal); color: #fff; }
+#gcCustom { display: none; margin-top: 10px; max-width: 220px; }
+#gcCustom.show { display: block; }
+.giftcard { border-radius: 16px; padding: 28px; color: #fff; position: relative; overflow: hidden; min-height: 220px;
+  background: linear-gradient(135deg, #053f4f 0%, #085B71 55%, #0f7a90 100%); border: 2px solid var(--gold); box-shadow: var(--shadow); }
+.giftcard::after { content: ''; position: absolute; right: -60px; top: -60px; width: 200px; height: 200px; border-radius: 50%; border: 1px solid rgba(230,195,92,.4); }
+.giftcard .gl { font-size: .7rem; letter-spacing: 4px; text-transform: uppercase; color: #E6C35C; }
+.giftcard .gn { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; margin-top: 2px; }
+.giftcard .ga { font-family: 'Cormorant Garamond', serif; font-size: 3.4rem; font-weight: 700; color: #E6C35C; margin: 10px 0; line-height: 1; }
+.giftcard .gt { font-size: .86rem; }
+.sub { font-size: .74rem; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); font-weight: 700; margin: 22px 0 4px; padding-top: 16px; border-top: 1px solid var(--line); }
+.how { list-style: none; margin-top: 20px; font-size: .86rem; }
+.how li { padding: 6px 0 6px 26px; position: relative; }
+.how li::before { content: '✦'; position: absolute; left: 4px; color: var(--gold); }
+.et { background: var(--pale); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 16px auto; max-width: 460px; text-align: left; }
+.et-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: .9rem; }
+.et-row:last-child { border-bottom: 0; }
+.et-row span:first-child { color: var(--muted); font-size: .76rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+.et-row strong { color: var(--teal); word-break: break-all; }
+.copy { flex-shrink: 0; padding: 4px 10px; border-radius: var(--pill); border: 1px solid var(--line-strong); background: #fff; color: var(--teal); font-size: .7rem; font-weight: 600; cursor: pointer; }
+
+footer { background: var(--teal); color: #DDEFF2; text-align: center; padding: 34px 20px; font-size: .84rem; border-top: 3px solid var(--gold); }
+footer a { color: #fff; }
+footer .fn { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: #fff; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="brand" id="homeLink" href="https://tiffanybleu.ca/"><img src="assets/nav-mark.webp" alt=""><span>Tiffany Bleu<br><small style="font-size:.7em;letter-spacing:2px">BEAUTY LOUNGE</small></span></a>
+    <nav>
+      <a href="#book">Book</a>
+      <a href="#gift-cards">Gift Cards</a>
+      <a class="back" id="backLink" href="https://tiffanybleu.ca/">← Main site</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <img src="assets/hero-logo.webp" alt="Tiffany Bleu Beauty Lounge">
+  <div class="eyebrow">Colwood, BC</div>
+  <h1>Book &amp; Gift Cards</h1>
+  <p>Reserve your next visit or send someone a little luxury.</p>
+  <hr class="gold-rule">
+  <div class="jump">
+    <a class="btn btn-primary" href="#book">Book an Appointment</a>
+    <a class="btn btn-outline" href="#gift-cards">Buy a Gift Card</a>
+  </div>
+</div>
+
+<!-- ───────────── BOOKING ───────────── -->
+<section id="book">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Appointments</div>
+      <h2>Book an Appointment</h2>
+      <p>Choose your service, then a day and time. We'll confirm by email and send a reminder before your visit.</p>
+    </div>
+
+    <!-- shown while online booking is switched off (SALON.bookingEnabled = false) -->
+    <div class="card notice" id="bookingOff" style="display:none">
+      <h3>Online booking opens soon</h3>
+      <p id="bookingOffText">We're putting the finishing touches on the lounge. Online booking will open here shortly.
+        In the meantime, call or text us, or send a gift card today.</p>
+      <div class="jump" style="margin-top:0">
+        <a class="btn btn-primary" id="offCall" href="tel:2506858284">Call / Text 250-685-8284</a>
+        <a class="btn btn-outline" href="#gift-cards">Buy a Gift Card</a>
+      </div>
+    </div>
+
+    <div class="card" id="bookingCard" style="display:none">
+      <div id="bookingForm">
+        <div class="step"><b>1</b> Choose a service</div>
+        <div>
+          <select id="bkService" aria-label="Service"></select>
+          <div class="hint" id="bkServiceHint">Add-ons (polish, nail art, paraffin…) can be added in the notes or at your visit.</div>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <div class="step"><b>2</b> Choose a day</div>
+            <div>
+              <div class="cal-top">
+                <button type="button" onclick="changeMonth(-1)" aria-label="Previous month">‹</button>
+                <h3 id="calMonth"></h3>
+                <button type="button" onclick="changeMonth(1)" aria-label="Next month">›</button>
+              </div>
+              <div class="cal-week"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+              <div class="cal-days" id="calDays"></div>
+            </div>
+          </div>
+          <div>
+            <div class="step"><b>3</b> Choose a time</div>
+            <div><div class="times" id="times"><span class="msg">Pick a service and a day to see available times.</span></div></div>
+          </div>
+        </div>
+
+        <div class="step"><b>4</b> Your details</div>
+        <div>
+          <div class="grid2" style="gap:0 18px">
+            <div><label for="bkName">Name *</label><input id="bkName" autocomplete="name"></div>
+            <div><label for="bkPhone">Phone *</label><input id="bkPhone" type="tel" autocomplete="tel"></div>
+          </div>
+          <label for="bkEmail">Email (for confirmation &amp; reminder)</label><input id="bkEmail" type="email" autocomplete="email">
+          <label for="bkNotes">Notes</label><textarea id="bkNotes" placeholder="Add-ons, nail shape or length, allergies, inspiration…"></textarea>
+          <input class="hp" id="bkWebsite" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="summary" id="summary"></div>
+          <div class="submit-row">
+            <button class="btn btn-primary" id="bkSubmit" onclick="submitBooking()">Request Appointment</button>
+            <span class="hint">Prefer to talk? Call or text <a id="bkPhoneLink" href="tel:2506858284">250-685-8284</a></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="success" id="bookingSuccess">
+        <div class="tick">✓</div>
+        <h3>You're booked in!</h3>
+        <p id="successMsg"></p>
+        <div class="jump" style="margin-top:0">
+          <a class="btn btn-outline" id="gcalLink" target="_blank" rel="noopener">Add to Google Calendar</a>
+          <button class="btn btn-primary" onclick="resetBooking()">Book Another</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── GIFT CARDS ───────────── -->
+<section id="gift-cards" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Give the gift of beauty</div>
+      <h2>Gift Cards</h2>
+      <p>Choose an amount, add a personal note, and pay by Interac e-Transfer. We email the gift card to your recipient as soon as your payment arrives.</p>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <div class="giftcard">
+          <div class="gl">Gift Card</div>
+          <div class="gn">Tiffany Bleu Beauty Lounge</div>
+          <div class="ga" id="gpAmount">$50</div>
+          <div class="gt">To: <strong id="gpTo">Someone special</strong></div>
+          <div class="gt">From: <strong id="gpFrom">You</strong></div>
+        </div>
+        <ul class="how">
+          <li>Fill in the form and press <strong>Continue to Payment</strong>.</li>
+          <li>Send an Interac e-Transfer with your order number.</li>
+          <li>We email the gift card to your recipient and a receipt to you.</li>
+          <li>Gift cards never expire, and any balance stays on the card.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div id="giftForm">
+          <div class="sub" style="border:0;padding-top:0;margin-top:0">Amount</div>
+          <div class="amts" id="gcAmounts">
+            <button class="amt" data-amt="25">$25</button>
+            <button class="amt selected" data-amt="50">$50</button>
+            <button class="amt" data-amt="75">$75</button>
+            <button class="amt" data-amt="100">$100</button>
+            <button class="amt" data-amt="150">$150</button>
+            <button class="amt" data-amt="other">Other</button>
+          </div>
+          <input id="gcCustom" type="number" min="20" max="500" step="1" placeholder="Amount ($20 – $500)">
+
+          <div class="sub">From (you)</div>
+          <label for="gcBuyerName">Your name *</label><input id="gcBuyerName" autocomplete="name">
+          <div class="grid2" style="gap:0 18px">
+            <div><label for="gcBuyerEmail">Your email *</label><input id="gcBuyerEmail" type="email" autocomplete="email"></div>
+            <div><label for="gcBuyerPhone">Phone</label><input id="gcBuyerPhone" type="tel" autocomplete="tel"></div>
+          </div>
+
+          <div class="sub">To (recipient)</div>
+          <div class="grid2" style="gap:0 18px">
+            <div><label for="gcToName">Recipient name *</label><input id="gcToName"></div>
+            <div><label for="gcToEmail">Recipient email *</label><input id="gcToEmail" type="email"></div>
+          </div>
+          <label for="gcMessage">Personal message</label><textarea id="gcMessage" maxlength="500" placeholder="Happy birthday! Enjoy some time for yourself…"></textarea>
+          <input class="hp" id="gcWebsite" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="submit-row"><button class="btn btn-primary" id="gcSubmit" onclick="submitGift()">Continue to Payment</button></div>
+        </div>
+
+        <div class="success" id="giftSuccess">
+          <div class="tick">✓</div>
+          <h3>Almost done!</h3>
+          <p>Your order <strong id="gsOrder"></strong> is saved. Please send an Interac e-Transfer:</p>
+          <div class="et">
+            <div class="et-row"><span>Amount</span><strong id="gsAmount"></strong></div>
+            <div class="et-row"><span>Send to</span><strong id="gsEmail"></strong><button class="copy" onclick="copyText('gsEmail', this)">Copy</button></div>
+            <div class="et-row"><span>Message</span><strong id="gsOrder2"></strong><button class="copy" onclick="copyText('gsOrder2', this)">Copy</button></div>
+          </div>
+          <p class="hint" id="gsNote"></p>
+          <button class="btn btn-outline" onclick="resetGift()">Buy Another Gift Card</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fn">Tiffany Bleu Beauty Lounge</div>
+  <div id="fAddr">120-325 Royal Commons, Colwood, BC V9C 0L8</div>
+  <div><a id="fPhone" href="tel:2506858284">250-685-8284</a> · <a id="fEmail" href="mailto:hello@tiffanybleu.ca">hello@tiffanybleu.ca</a></div>
+  <div style="margin-top:8px"><a id="fSite" href="https://tiffanybleu.ca/">tiffanybleu.ca</a></div>
+</footer>
+
+<script>
+/* ─────────────── SETTINGS — keep the same as CONFIG in apps-script/Code.gs ─────────────── */
+const SALON = {
+  name:    'Tiffany Bleu Beauty Lounge',
+  phone:   '250-685-8284',
+  email:   'hello@tiffanybleu.ca',            // public email shown on the page (same as main site)
+  etransferEmail: 'tiffanybleubeautylounge@gmail.com', // TODO confirm: where customers send Interac e-Transfers
+  address: '120-325 Royal Commons, Colwood, BC V9C 0L8',
+  mainSite: 'https://tiffanybleu.ca/',
+  openHour: 10, closeHour: 19,                 // Mon–Sun 10 am – 7 pm (a service must end by closing)
+  closedDays: [],                              // open 7 days (0 = Sunday … 6 = Saturday)
+  maxDaysAhead: 90,
+  bookingEnabled: false,                       // TODO: true when online booking should start
+  firstBookingDate: '',                        // TODO: e.g. '2027-01-15' (opening day); '' = no limit
+  /* Google Apps Script web app URL (ends in /exec). Empty = the forms open the customer's
+     email app with the request filled in instead. */
+  scriptUrl: ''
+};
+const GIFT_MIN = 20, GIFT_MAX = 500;           // same as giftMin / giftMax in Code.gs
+
+/* Services that can be booked online: [category, name, price, minutes].
+   Prices from tiffanybleu.ca/menu (Dec 2026). Every service books 30 minutes, same as Ray (owner, 2026-12-12).
+   To give a service a longer slot later, change its 30 to 60, 90, 120, 150 or 180. */
+const SERVICES = [
+  ['Manicures', 'Classic Manicure', '$35', 30],
+  ['Manicures', 'Gel Manicure', '$45', 30],
+  ['Manicures', 'Deluxe Spa Manicure', '$50', 30],
+  ["Manicures", "Gentleman's Manicure", '$35', 30],
+  ['Pedicures', 'Essential Pedicure', '$40', 30],
+  ['Pedicures', 'Gel Pedicure', '$60', 30],
+  ['Pedicures', 'Luxury Spa Pedicure', '$80', 30],
+  ['Pedicures', 'Express Pedicure', '$25+', 30],
+  ['Combo Packages', 'Classic Combo', '$70', 30],
+  ['Combo Packages', 'Gel Combo', '$100', 30],
+  ['Combo Packages', 'Luxury Spa Combo', '$120', 30],
+  ['Little Cuties (under 10)', 'Little Cuties Classic Manicure', '$25+', 30],
+  ['Little Cuties (under 10)', 'Little Cuties Classic Pedicure', '$35+', 30],
+  ['Little Cuties (under 10)', 'Little Cuties Gel Manicure', '$35+', 30],
+  ['Little Cuties (under 10)', 'Little Cuties Gel Pedicure', '$40+', 30],
+  ['Nail Enhancements', 'Gel-X Extensions + Gel Polish', 'from $70', 30],
+  ['Nail Enhancements', 'Builder Gel New Set + Gel Polish', 'from $75', 30],
+  ['Nail Enhancements', 'Builder Gel Refill + Gel Polish', '$65', 30],
+  ['Nail Enhancements', 'Dual Forms Gel Extensions + Gel Polish', 'from $80', 30],
+  ['Nail Enhancements', 'Acrylic Full Set + Gel Polish', 'from $65', 30],
+  ['Nail Enhancements', 'Acrylic Fill + Gel Polish', '$55+', 30],
+  ['Nail Enhancements', 'Pink & White Acrylic Full Set', '$75', 30],
+  ['Nail Enhancements', 'Pink & White Acrylic Fill', '$65', 30],
+  ['Waxing & Tinting', 'Eyebrow Wax', '$20', 30],
+  ['Waxing & Tinting', 'Upper Lip Wax', '$10', 30],
+  ['Waxing & Tinting', 'Chin Wax', '$20', 30],
+  ['Waxing & Tinting', 'Eyebrow Tint', '$20', 30],
+  ['Waxing & Tinting', 'Eyebrow Wax & Tint Combo', '$35', 30],
+  ['Waxing & Tinting', 'Underarm Wax', '$25', 30],
+  ['Waxing & Tinting', 'Half Arm Wax', '$35', 30],
+  ['Waxing & Tinting', 'Full Arm Wax', '$45', 30],
+  ['Waxing & Tinting', 'Half Leg Wax', '$40+', 30],
+  ['Waxing & Tinting', 'Full Leg Wax', '$55+', 30],
+  ['Waxing & Tinting', 'Bikini Line Wax', '$30', 30],
+  ['Waxing & Tinting', 'Chest Wax', '$30', 30],
+  ['Waxing & Tinting', 'Back Wax', '$45', 30],
+  ['Waxing & Tinting', 'Stomach Wax', '$25', 30]
+];
+/* ──────────────────────────────────────────────────────────────────────────────── */
+
+const $ = id => document.getElementById(id);
+const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const emailOk = s => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(s);
+const durLabel = m => m < 60 ? `${m} min` : (m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m / 60} h`);
+const telHref = 'tel:' + SALON.phone.replace(/[^\d+]/g, '');
+
+/* contact details from SETTINGS */
+['offCall', 'bkPhoneLink', 'fPhone'].forEach(id => $(id).href = telHref);
+$('offCall').textContent = 'Call / Text ' + SALON.phone;
+$('bkPhoneLink').textContent = $('fPhone').textContent = SALON.phone;
+$('fEmail').href = 'mailto:' + SALON.email; $('fEmail').textContent = SALON.email;
+$('fAddr').textContent = SALON.address;
+['homeLink', 'backLink', 'fSite'].forEach(id => $(id).href = SALON.mainSite);
+
+/* ───────── booking ───────── */
+if (SALON.bookingEnabled) $('bookingCard').style.display = 'block';
+else $('bookingOff').style.display = 'block';
+
+(function fillServices() {
+  let html = '<option value="">Select a service…</option>', cat = '';
+  SERVICES.forEach(([c, name, price, min], i) => {
+    if (c !== cat) { html += (cat ? '</optgroup>' : '') + `<optgroup label="${escapeHtml(c)}">`; cat = c; }
+    html += `<option value="${i}">${escapeHtml(name)} — ${escapeHtml(price)}</option>`;
+  });
+  $('bkService').innerHTML = html + '</optgroup>';
+})();
+const service = () => SERVICES[$('bkService').value] || null;
+$('bkService').addEventListener('change', () => { selectedTime = null; renderTimes(); updateSummary(); });
+
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const SLOT = 30;
+let calY, calM, selectedDate = null, selectedTime = null;
+const availability = {};   // 'YYYY-MM-DD' → {busy, maxPerSlot, slotMinutes} | 'loading' | 'error'
+
+const pad = n => String(n).padStart(2, '0');
+const dateKey = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const minToLabel = m => { const h = Math.floor(m / 60), mm = pad(m % 60); return `${h % 12 || 12}:${mm} ${h >= 12 ? 'PM' : 'AM'}`; };
+const labelToMin = t => { const [tm, ap] = t.split(' '); let [h, m] = tm.split(':').map(Number); h = h % 12 + (ap === 'PM' ? 12 : 0); return h * 60 + m; };
+
+function dayAllowed(dt) {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const last = new Date(today); last.setDate(last.getDate() + SALON.maxDaysAhead);
+  if (dt < today || dt > last) return false;
+  if (SALON.closedDays.includes(dt.getDay())) return false;
+  if (SALON.firstBookingDate && dateKey(dt) < SALON.firstBookingDate) return false;
+  return true;
+}
+function initCal() {
+  let d = new Date();
+  if (SALON.firstBookingDate) { const f = new Date(SALON.firstBookingDate + 'T12:00'); if (f > d) d = f; }
+  calY = d.getFullYear(); calM = d.getMonth(); renderCal();
+}
+function changeMonth(n) { calM += n; if (calM > 11) { calM = 0; calY++; } if (calM < 0) { calM = 11; calY--; } renderCal(); }
+function renderCal() {
+  $('calMonth').textContent = `${MONTHS[calM]} ${calY}`;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const first = new Date(calY, calM, 1).getDay(), days = new Date(calY, calM + 1, 0).getDate();
+  let html = '';
+  for (let i = 0; i < first; i++) html += '<span></span>';
+  for (let d = 1; d <= days; d++) {
+    const dt = new Date(calY, calM, d);
+    let cls = 'cal-day';
+    if (dt.getTime() === today.getTime()) cls += ' today';
+    if (selectedDate && dt.toDateString() === selectedDate.toDateString()) cls += ' selected';
+    html += `<button class="${cls}" ${dayAllowed(dt) ? `onclick="selectDay(${d})"` : 'disabled'}>${d}</button>`;
+  }
+  $('calDays').innerHTML = html;
+}
+function selectDay(d) { selectedDate = new Date(calY, calM, d); selectedTime = null; loadAvailability(dateKey(selectedDate)); renderCal(); renderTimes(); updateSummary(); }
+
+function loadAvailability(key, force) {
+  if (!SALON.scriptUrl || (!force && availability[key] && availability[key] !== 'error')) return Promise.resolve();
+  availability[key] = 'loading';
+  return fetch(`${SALON.scriptUrl}?action=availability&date=${key}`)
+    .then(r => r.json())
+    .then(data => { availability[key] = data.ok ? data : 'error'; })
+    .catch(() => { availability[key] = 'error'; })
+    .then(() => { if (selectedDate && dateKey(selectedDate) === key) renderTimes(); });
+}
+function isFull(start, minutes, a) {
+  if (!a || typeof a !== 'object') return false;
+  if (a.busy.some(r => r.allDay)) return true;
+  for (let m = start; m < start + minutes; m += a.slotMinutes) {
+    if (a.busy.filter(r => m < r.end && m + a.slotMinutes > r.start).length >= a.maxPerSlot) return true;
+  }
+  return false;
+}
+function renderTimes() {
+  const box = $('times'), s = service();
+  if (!s) { box.innerHTML = '<span class="msg">Choose a service first (step 1).</span>'; return; }
+  if (!selectedDate) { box.innerHTML = '<span class="msg">Pick a day on the calendar.</span>'; return; }
+  const a = availability[dateKey(selectedDate)];
+  if (a === 'loading') { box.innerHTML = '<span class="msg">Checking availability…</span>'; return; }
+  if (a && a.busy && a.busy.some(r => r.allDay)) { box.innerHTML = '<span class="msg">Sorry, this day is fully booked. Please pick another day.</span>'; return; }
+  const minutes = s[3], now = new Date();
+  const isToday = selectedDate.toDateString() === now.toDateString();
+  const nowMin = now.getHours() * 60 + now.getMinutes();
+  let html = '';
+  for (let m = SALON.openHour * 60; m + minutes <= SALON.closeHour * 60; m += SLOT) {
+    if (isToday && m <= nowMin + 30) continue;
+    const t = minToLabel(m);
+    if (isFull(m, minutes, a)) html += `<button class="time booked" disabled title="Not available">${t}</button>`;
+    else html += `<button class="time${t === selectedTime ? ' selected' : ''}" onclick="selectTime('${t}')">${t}</button>`;
+  }
+  if (selectedTime && isFull(labelToMin(selectedTime), minutes, a)) { selectedTime = null; updateSummary(); }
+  box.innerHTML = html || '<span class="msg">No more times this day for this service. Please pick another day.</span>';
+}
+function selectTime(t) { selectedTime = t; renderTimes(); updateSummary(); }
+const dateLabel = () => selectedDate.toLocaleDateString('en-CA', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+function updateSummary() {
+  const s = service(), el = $('summary');
+  if (!s || !selectedDate || !selectedTime) { el.classList.remove('show'); return; }
+  el.innerHTML = `<strong>${escapeHtml(s[1])}</strong> (${escapeHtml(s[2])})<br>${dateLabel()} at ${selectedTime}`;
+  el.classList.add('show');
+}
+
+/* POST as text/plain so the browser sends it straight to Apps Script (no CORS pre-check) */
+function callScript(payload) {
+  return fetch(SALON.scriptUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+    .then(r => r.json());
+}
+const sorry = () => 'Sorry, something went wrong. Please call or text us at ' + SALON.phone + '.';
+
+async function submitBooking() {
+  const v = id => $(id).value.trim();
+  const s = service(), name = v('bkName'), phone = v('bkPhone'), email = v('bkEmail'), notes = v('bkNotes');
+  if (!s) return alert('Please choose a service.');
+  if (!selectedDate || !selectedTime) return alert('Please choose a day and time.');
+  if (!name) return alert('Please enter your name.');
+  if (!phone) return alert('Please enter your phone number so we can confirm.');
+  if (email && !emailOk(email)) return alert('Please check your email address.');
+  const when = `${dateLabel()} at ${selectedTime}`, btn = $('bkSubmit');
+
+  if (!SALON.scriptUrl) {
+    const body = `Appointment request – ${SALON.name}\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email || '-'}\n` +
+                 `Service: ${s[1]} (${s[2]})\nWhen: ${when}\nNotes: ${notes || '-'}\n`;
+    window.location.href = `mailto:${SALON.email}?subject=${encodeURIComponent('Appointment request – ' + s[1] + ' – ' + when)}&body=${encodeURIComponent(body)}`;
+    return showBooked(`Your email app should open with your request for <strong>${when}</strong>. Just press <strong>Send</strong>. If nothing opened, call or text us at <strong>${SALON.phone}</strong>.`, s);
+  }
+  btn.disabled = true; btn.textContent = 'Sending…';
+  const key = dateKey(selectedDate);
+  try {
+    const data = await callScript({ action: 'book', name, phone, email, notes, service: s[1], minutes: s[3],
+                                     date: key, time: selectedTime, website: v('bkWebsite') });
+    if (!data.ok) {
+      alert((data.code !== 'error' && data.error) || sorry());
+      if (data.code === 'taken') { selectedTime = null; updateSummary(); await loadAvailability(key, true); }
+    } else {
+      delete availability[key];
+      showBooked(`Your request for <strong>${escapeHtml(s[1])}</strong> on <strong>${when}</strong> has been received. ` +
+        (email ? `A confirmation has been sent to <strong>${escapeHtml(email)}</strong>, and you'll get a reminder 1 hour before. ` : '') +
+        `We'll call or text <strong>${escapeHtml(phone)}</strong> if we need to change anything.`, s);
+    }
+  } catch (err) { alert(sorry()); }
+  btn.disabled = false; btn.textContent = 'Request Appointment';
+}
+function showBooked(html, s) {
+  $('successMsg').innerHTML = html;
+  const start = labelToMin(selectedTime), end = start + s[3];
+  const ymd = `${selectedDate.getFullYear()}${pad(selectedDate.getMonth() + 1)}${pad(selectedDate.getDate())}`;
+  const t = m => `${pad(Math.floor(m / 60))}${pad(m % 60)}00`;
+  $('gcalLink').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+    '&text=' + encodeURIComponent(s[1] + ' – ' + SALON.name) + `&dates=${ymd}T${t(start)}/${ymd}T${t(end)}` +
+    '&ctz=America/Vancouver&details=' + encodeURIComponent(SALON.phone) + '&location=' + encodeURIComponent(SALON.address);
+  $('bookingForm').style.display = 'none';
+  $('bookingSuccess').classList.add('show');
+  $('book').scrollIntoView({ behavior: 'smooth' });
+}
+function resetBooking() {
+  selectedDate = selectedTime = null;
+  ['bkName', 'bkPhone', 'bkEmail', 'bkNotes', 'bkService'].forEach(id => $(id).value = '');
+  $('bookingForm').style.display = 'block';
+  $('bookingSuccess').classList.remove('show');
+  renderCal(); renderTimes(); updateSummary();
+}
+
+/* ───────── gift cards ───────── */
+let giftChoice = '50';
+const giftAmount = () => giftChoice === 'other' ? Number($('gcCustom').value) : Number(giftChoice);
+function updateGiftPreview() {
+  const a = giftAmount();
+  $('gpAmount').textContent = a > 0 ? '$' + a : '$—';
+  $('gpTo').textContent = $('gcToName').value.trim() || 'Someone special';
+  $('gpFrom').textContent = $('gcBuyerName').value.trim() || 'You';
+}
+$('gcAmounts').addEventListener('click', e => {
+  const b = e.target.closest('.amt'); if (!b) return;
+  giftChoice = b.dataset.amt;
+  document.querySelectorAll('.amt').forEach(x => x.classList.toggle('selected', x === b));
+  $('gcCustom').classList.toggle('show', giftChoice === 'other');
+  if (giftChoice === 'other') $('gcCustom').focus();
+  updateGiftPreview();
+});
+['gcCustom', 'gcToName', 'gcBuyerName'].forEach(id => $(id).addEventListener('input', updateGiftPreview));
+$('gcCustom').min = GIFT_MIN; $('gcCustom').max = GIFT_MAX;
+$('gcCustom').placeholder = `Amount ($${GIFT_MIN} – $${GIFT_MAX})`;
+
+async function submitGift() {
+  const v = id => $(id).value.trim();
+  const amount = giftAmount();
+  const buyerName = v('gcBuyerName'), buyerEmail = v('gcBuyerEmail'), buyerPhone = v('gcBuyerPhone');
+  const toName = v('gcToName'), toEmail = v('gcToEmail'), message = v('gcMessage');
+  if (!(amount >= GIFT_MIN && amount <= GIFT_MAX) || amount % 1) return alert(`Please choose an amount from $${GIFT_MIN} to $${GIFT_MAX} (whole dollars).`);
+  if (!buyerName) return alert('Please enter your name.');
+  if (!emailOk(buyerEmail)) return alert('Please enter your email so we can send your receipt.');
+  if (!toName) return alert("Please enter the recipient's name.");
+  if (!emailOk(toEmail)) return alert("Please enter the recipient's email so we can send them the gift card.");
+  const amt = '$' + amount.toFixed(2);
+
+  if (!SALON.scriptUrl) {
+    const body = `Gift card order – ${SALON.name}\n\nAmount: ${amt}\nFrom: ${buyerName} – ${buyerEmail} ${buyerPhone}\n` +
+                 `To: ${toName} – ${toEmail}\nMessage:\n${message || '-'}\n\nI will send an Interac e-Transfer of ${amt} to ${SALON.etransferEmail}.`;
+    window.location.href = `mailto:${SALON.email}?subject=${encodeURIComponent('Gift card order – ' + amt + ' – ' + buyerName)}&body=${encodeURIComponent(body)}`;
+    return;
+  }
+  const btn = $('gcSubmit');
+  btn.disabled = true; btn.textContent = 'Sending…';
+  try {
+    const data = await callScript({ action: 'giftcard', amount, buyerName, buyerEmail, buyerPhone, toName, toEmail, message, website: v('gcWebsite') });
+    if (!data.ok) alert((data.code !== 'error' && data.error) || sorry());
+    else {
+      $('gsOrder').textContent = $('gsOrder2').textContent = data.orderId;
+      $('gsAmount').textContent = amt;
+      $('gsEmail').textContent = SALON.etransferEmail;
+      $('gsNote').innerHTML = `Please put <strong>${escapeHtml(data.orderId)}</strong> in the e-Transfer message. As soon as your payment arrives, ` +
+        `we'll email the gift card to <strong>${escapeHtml(toName)}</strong> and a receipt to <strong>${escapeHtml(buyerEmail)}</strong>. These details were also emailed to you.`;
+      $('giftForm').style.display = 'none';
+      $('giftSuccess').classList.add('show');
+      $('gift-cards').scrollIntoView({ behavior: 'smooth' });
+    }
+  } catch (err) { alert(sorry()); }
+  btn.disabled = false; btn.textContent = 'Continue to Payment';
+}
+function resetGift() {
+  ['gcToName', 'gcToEmail', 'gcMessage'].forEach(id => $(id).value = '');
+  $('giftForm').style.display = 'block';
+  $('giftSuccess').classList.remove('show');
+  updateGiftPreview();
+}
+function copyText(id, btn) {
+  if (!navigator.clipboard) return;
+  navigator.clipboard.writeText($(id).textContent).then(() => { btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = 'Copy', 1500); }, () => {});
+}
+
+initCal(); renderTimes();
+</script>
+</body>
+</html>
